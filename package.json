@@ -2,12 +2,11 @@
     "name": "zalo-api-sdk",
     "version": "1.2.0",
     "author": {
-        "name": "Hien Nguyen Juno",
-        "email": "hiennguyen270995@gmail.com",
-        "url": "https://github.com/hiennguyen270995"
+        "name": "bach205",
+        "url": "https://github.com/bach205"
     },
     "license": "MIT",
-    "description": "fork, maintain trực tiếp từ zalo-api-final - API Zalo cá nhân hoàn chỉnh cho JavaScript. Xây dựng node n8n, backend quản lý nhiều tài khoản Zalo, phần mềm bán hàng, quản trị Zalo cho công ty tăng doanh số. Gửi tin nhắn, tạo nhóm, quản lý bạn bè, chặn/bỏ chặn người dùng, chấp nhận lời mời kết bạn, nhận webhook, lấy danh sách bạn bè, quản lý nhóm và tự động hóa chat Zalo. Hỗ trợ multi-account management cho doanh nghiệp. Thư viện Zalo API cuối cùng và tốt nhất.",
+    "description": "Thư viện API Zalo cá nhân (không chính thức) cho JavaScript/TypeScript, fork từ zalo-api-final.",
     "main": "dist/index.js",
     "type": "module",
     "exports": {
