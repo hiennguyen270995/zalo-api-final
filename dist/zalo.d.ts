@@ -69,6 +69,7 @@ import { getProductCatalogListFactory } from "./apis/getProductCatalogList.js";
 import { getQRFactory } from "./apis/getQR.js";
 import { getQuickMessageFactory } from "./apis/getQuickMessage.js";
 import { getReceivedFriendRequestsFactory } from "./apis/getReceivedFriendRequests.js";
+import { getRelatedFriendGroupFactory } from "./apis/getRelatedFriendGroup.js";
 import { getReminderFactory } from "./apis/getReminder.js";
 import { getReminderResponsesFactory } from "./apis/getReminderResponses.js";
 import { getSentFriendRequestFactory } from "./apis/getSentFriendRequest.js";
@@ -240,6 +241,7 @@ export declare class API {
     getQR: ReturnType<typeof getQRFactory>;
     getQuickMessage: ReturnType<typeof getQuickMessageFactory>;
     getReceivedFriendRequests: ReturnType<typeof getReceivedFriendRequestsFactory>;
+    getRelatedFriendGroup: ReturnType<typeof getRelatedFriendGroupFactory>;
     getReminder: ReturnType<typeof getReminderFactory>;
     getReminderResponses: ReturnType<typeof getReminderResponsesFactory>;
     getSentFriendRequest: ReturnType<typeof getSentFriendRequestFactory>;

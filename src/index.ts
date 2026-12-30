@@ -67,6 +67,7 @@ export type { GetProductCatalogListPayload, GetProductCatalogListResponse } from
 export type { GetQRResponse } from "./apis/getQR.js";
 export type { GetQuickMessageResponse } from "./apis/getQuickMessage.js";
 export type { CollapseMsgListConfig, GetReceivedFriendRequestsResponse, ReceivedFriendRequestsDataInfo } from "./apis/getReceivedFriendRequests.js";
+export type { GetRelatedFriendGroupResponse } from "./apis/getRelatedFriendGroup.js";
 export type { GetReminderResponse } from "./apis/getReminder.js";
 export type { GetReminderResponsesResponse } from "./apis/getReminderResponses.js";
 export type { GetFriendRequestStatusResponse } from "./apis/getFriendRequestStatus.js";

@@ -73,6 +73,7 @@ var getProductCatalogList = require('./apis/getProductCatalogList.cjs');
 var getQR = require('./apis/getQR.cjs');
 var getQuickMessage = require('./apis/getQuickMessage.cjs');
 var getReceivedFriendRequests = require('./apis/getReceivedFriendRequests.cjs');
+var getRelatedFriendGroup = require('./apis/getRelatedFriendGroup.cjs');
 var getReminder = require('./apis/getReminder.cjs');
 var getReminderResponses = require('./apis/getReminderResponses.cjs');
 var getSentFriendRequest = require('./apis/getSentFriendRequest.cjs');
@@ -306,6 +307,7 @@ class API {
         this.getQR = getQR.getQRFactory(ctx, this);
         this.getQuickMessage = getQuickMessage.getQuickMessageFactory(ctx, this);
         this.getReceivedFriendRequests = getReceivedFriendRequests.getReceivedFriendRequestsFactory(ctx, this);
+        this.getRelatedFriendGroup = getRelatedFriendGroup.getRelatedFriendGroupFactory(ctx, this);
         this.getReminder = getReminder.getReminderFactory(ctx, this);
         this.getReminderResponses = getReminderResponses.getReminderResponsesFactory(ctx, this);
         this.getSentFriendRequest = getSentFriendRequest.getSentFriendRequestFactory(ctx, this);

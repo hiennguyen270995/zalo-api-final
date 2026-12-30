@@ -77,6 +77,7 @@
   * [getPollDetail](api/getpolldetail.md)
   * [getQR](api/getqr.md)
   * [getQuickMessage](api/getquickmessage.md)
+  * [getRelatedFriendGroup](api/getrelatedfriendgroup.md)
   * [getStickerCategories](api/getstickercategories.md)
   * [getStickerCategoryDetail](api/getstickercategorydetail.md)
   * [getStickerCategoryInfo](api/getstickercategoryinfo.md)

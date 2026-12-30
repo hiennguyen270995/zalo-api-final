@@ -56,6 +56,7 @@
 - [getPollDetail](getpolldetail.md): Lấy thông tin của cuộc bình chọn
 - [getQR](getqr.md): Lấy mã QR của bạn bè
 - [getQuickMessage](getquickmessage.md): Lấy danh sách tin nhắn nhanh
+- [getRelatedFriendGroup](getrelatedfriendgroup.md): Lấy các nhóm chung với bạn bè
 - [getStickerCategories](getstickercategories.md): Lấy danh sách bộ sticker của tài khoản
 - [getStickerCategoryDetail](getstickercategorydetail.md): Lấy các sticker trong một bộ
 - [getStickerCategoryInfo](getstickercategoryinfo.md): Lấy thông tin một bộ sticker
