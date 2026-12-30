@@ -69,6 +69,7 @@
 * [getArchivedChatList](api/getarchivedchatlist.md)
 * [getAutoDeleteChat](api/getautodeletechat.md)
 * [getBizAccount](api/getbizaccount.md)
+* [getCloudMessage](api/getcloudmessage.md)
 * [getContext](api/getcontext.md)
 * [getCookie](api/getcookie.md)
 * [getFriendRequest](api/getfriendrequest.md)

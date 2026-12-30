@@ -42,6 +42,7 @@
 - [getArchivedChatList](getarchivedchatlist.md): Lấy danh sách đoạn chat đã lưu trữ
 - [getAutoDeleteChat](getautodeletechat.md): Lấy danh sách cuộc trò chuyện tự động xóa
 - [getBizAccount](getbizaccount.md): Lấy thông tin tài khoản Biz
+- [getCloudMessage](getcloudmessage.md): Lấy lịch sử tin nhắn của một nhóm, từng trang 50 tin
 - [getContext](getcontext.md): Lấy danh sách nhóm đã tham gia
 - [getCookie](getcookie.md): Lấy cookie đang sử dụng
 - [getFriendRequest](getfriendrequest.md): Lấy danh sách lời mời kết bạn nhận được

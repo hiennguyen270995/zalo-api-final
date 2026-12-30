@@ -49,6 +49,7 @@ var getAutoReplyList = require('./apis/getAutoReplyList.cjs');
 var getAvatarList = require('./apis/getAvatarList.cjs');
 var getBizAccount = require('./apis/getBizAccount.cjs');
 var getCatalogList = require('./apis/getCatalogList.cjs');
+var getCloudMessage = require('./apis/getCloudMessage.cjs');
 var getContext = require('./apis/getContext.cjs');
 var getCookie = require('./apis/getCookie.cjs');
 var getFriendBoardList = require('./apis/getFriendBoardList.cjs');
@@ -283,6 +284,7 @@ class API {
         this.getAvatarList = getAvatarList.getAvatarListFactory(ctx, this);
         this.getBizAccount = getBizAccount.getBizAccountFactory(ctx, this);
         this.getCatalogList = getCatalogList.getCatalogListFactory(ctx, this);
+        this.getCloudMessage = getCloudMessage.getCloudMessageFactory(ctx, this);
         this.getContext = getContext.getContextFactory(ctx, this);
         this.getCookie = getCookie.getCookieFactory(ctx, this);
         this.getFriendBoardList = getFriendBoardList.getFriendBoardListFactory(ctx, this);

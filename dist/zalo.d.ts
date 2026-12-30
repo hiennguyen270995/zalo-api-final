@@ -45,6 +45,7 @@ import { getAutoReplyListFactory } from "./apis/getAutoReplyList.js";
 import { getAvatarListFactory } from "./apis/getAvatarList.js";
 import { getBizAccountFactory } from "./apis/getBizAccount.js";
 import { getCatalogListFactory } from "./apis/getCatalogList.js";
+import { getCloudMessageFactory } from "./apis/getCloudMessage.js";
 import { getContextFactory } from "./apis/getContext.js";
 import { getCookieFactory } from "./apis/getCookie.js";
 import { getFriendBoardListFactory } from "./apis/getFriendBoardList.js";
@@ -217,6 +218,7 @@ export declare class API {
     getAvatarList: ReturnType<typeof getAvatarListFactory>;
     getBizAccount: ReturnType<typeof getBizAccountFactory>;
     getCatalogList: ReturnType<typeof getCatalogListFactory>;
+    getCloudMessage: ReturnType<typeof getCloudMessageFactory>;
     getContext: ReturnType<typeof getContextFactory>;
     getCookie: ReturnType<typeof getCookieFactory>;
     getFriendBoardList: ReturnType<typeof getFriendBoardListFactory>;
