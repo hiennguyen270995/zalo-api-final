@@ -23,6 +23,7 @@ import { createNoteGroupFactory } from "./apis/createNoteGroup.js";
 import { createPollFactory } from "./apis/createPoll.js";
 import { createProductCatalogFactory } from "./apis/createProductCatalog.js";
 import { createReminderFactory } from "./apis/createReminder.js";
+import { decryptGlobalIDFactory } from "./apis/decryptGlobalID.js";
 import { deleteAutoReplyFactory } from "./apis/deleteAutoReply.js";
 import { deleteAvatarFactory } from "./apis/deleteAvatar.js";
 import { deleteCatalogFactory } from "./apis/deleteCatalog.js";
@@ -120,6 +121,7 @@ import { setHiddenConversationsFactory } from "./apis/setHiddenConversations.js"
 import { setMuteFactory } from "./apis/setMute.js";
 import { setPinnedConversationsFactory } from "./apis/setPinnedConversations.js";
 import { sharePollFactory } from "./apis/sharePoll.js";
+import { syncMessagesFromPhoneFactory } from "./apis/syncMessagesFromPhone.js";
 import { unblockUserFactory } from "./apis/unblockUser.js";
 import { undoFactory } from "./apis/undo.js";
 import { undoFriendRequestFactory } from "./apis/undoFriendRequest.js";
@@ -138,7 +140,6 @@ import { uploadAttachmentFactory } from "./apis/uploadAttachment.js";
 import { uploadProductPhotoFactory } from "./apis/uploadProductPhoto.js";
 import { votePollFactory } from "./apis/votePoll.js";
 import { customFactory } from "./apis/custom.js";
-import { decryptGlobalIDFactory } from "./apis/decryptGlobalID.js";
 export type Cookie = {
     domain: string;
     expirationDate: number;
@@ -200,6 +201,7 @@ export declare class API {
     createPoll: ReturnType<typeof createPollFactory>;
     createProductCatalog: ReturnType<typeof createProductCatalogFactory>;
     createReminder: ReturnType<typeof createReminderFactory>;
+    decryptGlobalID: ReturnType<typeof decryptGlobalIDFactory>;
     deleteAutoReply: ReturnType<typeof deleteAutoReplyFactory>;
     deleteAvatarList: ReturnType<typeof deleteAvatarFactory>;
     deleteCatalog: ReturnType<typeof deleteCatalogFactory>;
@@ -296,6 +298,7 @@ export declare class API {
     setMute: ReturnType<typeof setMuteFactory>;
     setPinnedConversations: ReturnType<typeof setPinnedConversationsFactory>;
     sharePoll: ReturnType<typeof sharePollFactory>;
+    syncMessagesFromPhone: ReturnType<typeof syncMessagesFromPhoneFactory>;
     unblockUser: ReturnType<typeof unblockUserFactory>;
     undo: ReturnType<typeof undoFactory>;
     undoFriendRequest: ReturnType<typeof undoFriendRequestFactory>;
@@ -314,6 +317,5 @@ export declare class API {
     uploadProductPhoto: ReturnType<typeof uploadProductPhotoFactory>;
     votePoll: ReturnType<typeof votePollFactory>;
     custom: ReturnType<typeof customFactory>;
-    decryptGlobalID: ReturnType<typeof decryptGlobalIDFactory>;
     constructor(ctx: ContextSession, zpwServiceMap: ZPWServiceMap, wsUrls: string[]);
 }

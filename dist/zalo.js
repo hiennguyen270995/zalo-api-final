@@ -25,6 +25,7 @@ import { createNoteGroupFactory } from "./apis/createNoteGroup.js";
 import { createPollFactory } from "./apis/createPoll.js";
 import { createProductCatalogFactory } from "./apis/createProductCatalog.js";
 import { createReminderFactory } from "./apis/createReminder.js";
+import { decryptGlobalIDFactory } from "./apis/decryptGlobalID.js";
 import { deleteAutoReplyFactory } from "./apis/deleteAutoReply.js";
 import { deleteAvatarFactory } from "./apis/deleteAvatar.js";
 import { deleteCatalogFactory } from "./apis/deleteCatalog.js";
@@ -122,6 +123,7 @@ import { setHiddenConversationsFactory } from "./apis/setHiddenConversations.js"
 import { setMuteFactory } from "./apis/setMute.js";
 import { setPinnedConversationsFactory } from "./apis/setPinnedConversations.js";
 import { sharePollFactory } from "./apis/sharePoll.js";
+import { syncMessagesFromPhoneFactory } from "./apis/syncMessagesFromPhone.js";
 import { unblockUserFactory } from "./apis/unblockUser.js";
 import { undoFactory } from "./apis/undo.js";
 import { undoFriendRequestFactory } from "./apis/undoFriendRequest.js";
@@ -142,7 +144,6 @@ import { votePollFactory } from "./apis/votePoll.js";
 import { ZaloApiError } from "./Errors/ZaloApiError.js";
 import { checkUpdate } from "./update.js";
 import { customFactory } from "./apis/custom.js";
-import { decryptGlobalIDFactory } from "./apis/decryptGlobalID.js";
 export class Zalo {
     constructor(options = {}) {
         this.options = options;
@@ -263,6 +264,7 @@ export class API {
         this.createPoll = createPollFactory(ctx, this);
         this.createProductCatalog = createProductCatalogFactory(ctx, this);
         this.createReminder = createReminderFactory(ctx, this);
+        this.decryptGlobalID = decryptGlobalIDFactory(ctx, this);
         this.deleteAutoReply = deleteAutoReplyFactory(ctx, this);
         this.deleteAvatarList = deleteAvatarFactory(ctx, this);
         this.deleteCatalog = deleteCatalogFactory(ctx, this);
@@ -359,6 +361,7 @@ export class API {
         this.setMute = setMuteFactory(ctx, this);
         this.setPinnedConversations = setPinnedConversationsFactory(ctx, this);
         this.sharePoll = sharePollFactory(ctx, this);
+        this.syncMessagesFromPhone = syncMessagesFromPhoneFactory(ctx, this);
         this.unblockUser = unblockUserFactory(ctx, this);
         this.undo = undoFactory(ctx, this);
         this.undoFriendRequest = undoFriendRequestFactory(ctx, this);
@@ -377,6 +380,5 @@ export class API {
         this.uploadProductPhoto = uploadProductPhotoFactory(ctx, this);
         this.votePoll = votePollFactory(ctx, this);
         this.custom = customFactory(ctx, this);
-        this.decryptGlobalID = decryptGlobalIDFactory(ctx, this);
     }
 }

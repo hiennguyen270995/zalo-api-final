@@ -119,6 +119,9 @@ export type { SetHiddenConversationsResponse } from "./apis/setHiddenConversatio
 export type { SetMuteParams, SetMuteResponse } from "./apis/setMute.js";
 export type { SetPinnedConversationsResponse } from "./apis/setPinnedConversations.js";
 export type { SharePollResponse } from "./apis/sharePoll.js";
+export type { SyncedConversation, SyncedMessage, SyncMessagesFromPhoneOptions, SyncMessagesFromPhoneResponse, SyncMessagesProgress } from "./apis/syncMessagesFromPhone.js";
+export type { SyncAttach, SyncMention, SyncMessageMeta, SyncQuote } from "./sync/proto.js";
+export type { SyncPartitionError } from "./sync/session.js";
 export type { UnBlockUserResponse } from "./apis/unblockUser.js";
 export type { UndoPayload, UndoResponse } from "./apis/undo.js";
 export type { UndoFriendRequestResponse } from "./apis/undoFriendRequest.js";
@@ -147,3 +150,5 @@ export { ReportReason } from "./apis/sendReport.js";
 export { MuteAction, MuteDuration } from "./apis/setMute.js";
 export { ChatTTL } from "./apis/updateAutoDeleteChat.js";
 export { UpdateLangAvailableLanguages } from "./apis/updateLang.js";
+export { SyncMessageStatus } from "./sync/proto.js";
+export { SyncDeviceStatus } from "./sync/session.js";

@@ -9,3 +9,5 @@ export { ReportReason } from "./apis/sendReport.js";
 export { MuteAction, MuteDuration } from "./apis/setMute.js";
 export { ChatTTL } from "./apis/updateAutoDeleteChat.js";
 export { UpdateLangAvailableLanguages } from "./apis/updateLang.js";
+export { SyncMessageStatus } from "./sync/proto.js";
+export { SyncDeviceStatus } from "./sync/session.js";

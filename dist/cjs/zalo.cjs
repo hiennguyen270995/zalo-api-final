@@ -27,6 +27,7 @@ var createNoteGroup = require('./apis/createNoteGroup.cjs');
 var createPoll = require('./apis/createPoll.cjs');
 var createProductCatalog = require('./apis/createProductCatalog.cjs');
 var createReminder = require('./apis/createReminder.cjs');
+var decryptGlobalID = require('./apis/decryptGlobalID.cjs');
 var deleteAutoReply = require('./apis/deleteAutoReply.cjs');
 var deleteAvatar = require('./apis/deleteAvatar.cjs');
 var deleteCatalog = require('./apis/deleteCatalog.cjs');
@@ -124,6 +125,7 @@ var setHiddenConversations = require('./apis/setHiddenConversations.cjs');
 var setMute = require('./apis/setMute.cjs');
 var setPinnedConversations = require('./apis/setPinnedConversations.cjs');
 var sharePoll = require('./apis/sharePoll.cjs');
+var syncMessagesFromPhone = require('./apis/syncMessagesFromPhone.cjs');
 var unblockUser = require('./apis/unblockUser.cjs');
 var undo = require('./apis/undo.cjs');
 var undoFriendRequest = require('./apis/undoFriendRequest.cjs');
@@ -144,7 +146,6 @@ var votePoll = require('./apis/votePoll.cjs');
 var ZaloApiError = require('./Errors/ZaloApiError.cjs');
 var update = require('./update.cjs');
 var custom = require('./apis/custom.cjs');
-var decryptGlobalID = require('./apis/decryptGlobalID.cjs');
 
 class Zalo {
     constructor(options = {}) {
@@ -266,6 +267,7 @@ class API {
         this.createPoll = createPoll.createPollFactory(ctx, this);
         this.createProductCatalog = createProductCatalog.createProductCatalogFactory(ctx, this);
         this.createReminder = createReminder.createReminderFactory(ctx, this);
+        this.decryptGlobalID = decryptGlobalID.decryptGlobalIDFactory(ctx, this);
         this.deleteAutoReply = deleteAutoReply.deleteAutoReplyFactory(ctx, this);
         this.deleteAvatarList = deleteAvatar.deleteAvatarFactory(ctx, this);
         this.deleteCatalog = deleteCatalog.deleteCatalogFactory(ctx, this);
@@ -362,6 +364,7 @@ class API {
         this.setMute = setMute.setMuteFactory(ctx, this);
         this.setPinnedConversations = setPinnedConversations.setPinnedConversationsFactory(ctx, this);
         this.sharePoll = sharePoll.sharePollFactory(ctx, this);
+        this.syncMessagesFromPhone = syncMessagesFromPhone.syncMessagesFromPhoneFactory(ctx, this);
         this.unblockUser = unblockUser.unblockUserFactory(ctx, this);
         this.undo = undo.undoFactory(ctx, this);
         this.undoFriendRequest = undoFriendRequest.undoFriendRequestFactory(ctx, this);
@@ -380,7 +383,6 @@ class API {
         this.uploadProductPhoto = uploadProductPhoto.uploadProductPhotoFactory(ctx, this);
         this.votePoll = votePoll.votePollFactory(ctx, this);
         this.custom = custom.customFactory(ctx, this);
-        this.decryptGlobalID = decryptGlobalID.decryptGlobalIDFactory(ctx, this);
     }
 }
 

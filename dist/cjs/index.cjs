@@ -1,6 +1,7 @@
 'use strict';
 
 var ZaloApiError = require('./Errors/ZaloApiError.cjs');
+var ZaloSyncError = require('./Errors/ZaloSyncError.cjs');
 var DeliveredMessage = require('./models/DeliveredMessage.cjs');
 var Enum = require('./models/Enum.cjs');
 var FriendEvent = require('./models/FriendEvent.cjs');
@@ -20,10 +21,17 @@ var sendReport = require('./apis/sendReport.cjs');
 var setMute = require('./apis/setMute.cjs');
 var updateAutoDeleteChat = require('./apis/updateAutoDeleteChat.cjs');
 var updateLang = require('./apis/updateLang.cjs');
+var proto = require('./sync/proto.cjs');
+var session = require('./sync/session.cjs');
 
 
 
 exports.ZaloApiError = ZaloApiError.ZaloApiError;
+Object.defineProperty(exports, "SyncErrorCode", {
+	enumerable: true,
+	get: function () { return ZaloSyncError.SyncErrorCode; }
+});
+exports.ZaloSyncError = ZaloSyncError.ZaloSyncError;
 exports.GroupDeliveredMessage = DeliveredMessage.GroupDeliveredMessage;
 exports.UserDeliveredMessage = DeliveredMessage.UserDeliveredMessage;
 Object.defineProperty(exports, "BinBankCard", {
@@ -118,4 +126,12 @@ Object.defineProperty(exports, "ChatTTL", {
 Object.defineProperty(exports, "UpdateLangAvailableLanguages", {
 	enumerable: true,
 	get: function () { return updateLang.UpdateLangAvailableLanguages; }
+});
+Object.defineProperty(exports, "SyncMessageStatus", {
+	enumerable: true,
+	get: function () { return proto.SyncMessageStatus; }
+});
+Object.defineProperty(exports, "SyncDeviceStatus", {
+	enumerable: true,
+	get: function () { return session.SyncDeviceStatus; }
 });
