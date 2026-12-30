@@ -83,6 +83,7 @@
 * [getQuickMessage](api/getquickmessage.md)
 * [getStickers](api/getstickers.md)
 * [getStickersDetail](api/getstickersdetail.md)
+* [getStickerSuggestedKeywords](api/getstickersuggestedkeywords.md)
 * [getUnreadMark](api/getunreadmark.md)
 * [getUserInfo](api/getuserinfo.md)
 * [hideConversation](api/hideconversation.md)

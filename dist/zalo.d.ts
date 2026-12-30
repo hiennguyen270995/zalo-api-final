@@ -72,6 +72,7 @@ import { getReminderResponsesFactory } from "./apis/getReminderResponses.js";
 import { getSentFriendRequestFactory } from "./apis/getSentFriendRequest.js";
 import { getStickersFactory } from "./apis/getStickers.js";
 import { getStickersDetailFactory } from "./apis/getStickersDetail.js";
+import { getStickerSuggestedKeywordsFactory } from "./apis/getStickerSuggestedKeywords.js";
 import { getUnreadMarkFactory } from "./apis/getUnreadMark.js";
 import { getUserInfoFactory } from "./apis/getUserInfo.js";
 import { inviteUserToGroupsFactory } from "./apis/inviteUserToGroups.js";
@@ -236,6 +237,7 @@ export declare class API {
     getSentFriendRequest: ReturnType<typeof getSentFriendRequestFactory>;
     getStickers: ReturnType<typeof getStickersFactory>;
     getStickersDetail: ReturnType<typeof getStickersDetailFactory>;
+    getStickerSuggestedKeywords: ReturnType<typeof getStickerSuggestedKeywordsFactory>;
     getUnreadMark: ReturnType<typeof getUnreadMarkFactory>;
     getUserInfo: ReturnType<typeof getUserInfoFactory>;
     inviteUserToGroups: ReturnType<typeof inviteUserToGroupsFactory>;

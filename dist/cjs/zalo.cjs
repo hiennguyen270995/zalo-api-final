@@ -76,6 +76,7 @@ var getReminderResponses = require('./apis/getReminderResponses.cjs');
 var getSentFriendRequest = require('./apis/getSentFriendRequest.cjs');
 var getStickers = require('./apis/getStickers.cjs');
 var getStickersDetail = require('./apis/getStickersDetail.cjs');
+var getStickerSuggestedKeywords = require('./apis/getStickerSuggestedKeywords.cjs');
 var getUnreadMark = require('./apis/getUnreadMark.cjs');
 var getUserInfo = require('./apis/getUserInfo.cjs');
 var inviteUserToGroups = require('./apis/inviteUserToGroups.cjs');
@@ -302,6 +303,7 @@ class API {
         this.getSentFriendRequest = getSentFriendRequest.getSentFriendRequestFactory(ctx, this);
         this.getStickers = getStickers.getStickersFactory(ctx, this);
         this.getStickersDetail = getStickersDetail.getStickersDetailFactory(ctx, this);
+        this.getStickerSuggestedKeywords = getStickerSuggestedKeywords.getStickerSuggestedKeywordsFactory(ctx, this);
         this.getUnreadMark = getUnreadMark.getUnreadMarkFactory(ctx, this);
         this.getUserInfo = getUserInfo.getUserInfoFactory(ctx, this);
         this.inviteUserToGroups = inviteUserToGroups.inviteUserToGroupsFactory(ctx, this);

@@ -56,6 +56,7 @@
 - [getQuickMessage](getquickmessage.md): Lấy danh sách tin nhắn nhanh
 - [getStickers](getstickers.md): Tìm sticker bằng từ khóa
 - [getStickersDetail](getstickersdetail.md): Lấy thông tin của các sticker
+- [getStickerSuggestedKeywords](getstickersuggestedkeywords.md): Lấy từ khóa gợi ý để tìm sticker
 - [getUnreadMark](getunreadmark.md): Lấy danh sách cuộc trò chuyện được đánh dấu chưa đọc
 - [getUserInfo](getuserinfo.md): Lấy thông tin người dùng
 - [hideConversation](hideconversation.md): Ẩn, bỏ ẩn cuộc trò chuyện
