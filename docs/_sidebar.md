@@ -114,6 +114,7 @@
   * [sendVoice](api/sendvoice.md)
   * [unblockUser](api/unblockuser.md)
   * [undo](api/undo.md)
+  * [votePoll](api/votepoll.md)
 
 * 🧩 Models
   * [Tổng quan](models/README.md)

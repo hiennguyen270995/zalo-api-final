@@ -144,6 +144,7 @@ import { updateQuickMessageFactory } from "./apis/updateQuickMessage.js";
 import { updateSettingsFactory } from "./apis/updateSettings.js";
 import { uploadAttachmentFactory } from "./apis/uploadAttachment.js";
 import { uploadProductPhotoFactory } from "./apis/uploadProductPhoto.js";
+import { votePollFactory } from "./apis/votePoll.js";
 
 import { ZaloApiError } from "./Errors/ZaloApiError.js";
 import { checkUpdate } from "./update.js";
@@ -430,6 +431,7 @@ export class API {
     public updateSettings: ReturnType<typeof updateSettingsFactory>;
     public uploadAttachment: ReturnType<typeof uploadAttachmentFactory>;
     public uploadProductPhoto: ReturnType<typeof uploadProductPhotoFactory>;
+    public votePoll: ReturnType<typeof votePollFactory>;
 
     public custom: ReturnType<typeof customFactory>;
 
@@ -569,6 +571,7 @@ export class API {
         this.updateSettings = updateSettingsFactory(ctx, this);
         this.uploadAttachment = uploadAttachmentFactory(ctx, this);
         this.uploadProductPhoto = uploadProductPhotoFactory(ctx, this);
+        this.votePoll = votePollFactory(ctx, this);
 
         this.custom = customFactory(ctx, this);
     }

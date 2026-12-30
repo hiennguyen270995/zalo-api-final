@@ -93,3 +93,4 @@
 - [sendVoice](sendvoice.md): Gửi đoạn hội thoại
 - [unblockUser](unblockuser.md): Bỏ chặn người dùng
 - [undo](undo.md): Thu hồi tin nhắn
+- [votePoll](votepoll.md): Bỏ phiếu hoặc rút phiếu trong cuộc bình chọn

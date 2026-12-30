@@ -134,6 +134,7 @@ import { updateQuickMessageFactory } from "./apis/updateQuickMessage.js";
 import { updateSettingsFactory } from "./apis/updateSettings.js";
 import { uploadAttachmentFactory } from "./apis/uploadAttachment.js";
 import { uploadProductPhotoFactory } from "./apis/uploadProductPhoto.js";
+import { votePollFactory } from "./apis/votePoll.js";
 import { customFactory } from "./apis/custom.js";
 export type Cookie = {
     domain: string;
@@ -306,6 +307,7 @@ export declare class API {
     updateSettings: ReturnType<typeof updateSettingsFactory>;
     uploadAttachment: ReturnType<typeof uploadAttachmentFactory>;
     uploadProductPhoto: ReturnType<typeof uploadProductPhotoFactory>;
+    votePoll: ReturnType<typeof votePollFactory>;
     custom: ReturnType<typeof customFactory>;
     constructor(ctx: ContextSession, zpwServiceMap: ZPWServiceMap, wsUrls: string[]);
 }

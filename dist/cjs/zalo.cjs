@@ -138,6 +138,7 @@ var updateQuickMessage = require('./apis/updateQuickMessage.cjs');
 var updateSettings = require('./apis/updateSettings.cjs');
 var uploadAttachment = require('./apis/uploadAttachment.cjs');
 var uploadProductPhoto = require('./apis/uploadProductPhoto.cjs');
+var votePoll = require('./apis/votePoll.cjs');
 var ZaloApiError = require('./Errors/ZaloApiError.cjs');
 var update = require('./update.cjs');
 var custom = require('./apis/custom.cjs');
@@ -372,6 +373,7 @@ class API {
         this.updateSettings = updateSettings.updateSettingsFactory(ctx, this);
         this.uploadAttachment = uploadAttachment.uploadAttachmentFactory(ctx, this);
         this.uploadProductPhoto = uploadProductPhoto.uploadProductPhotoFactory(ctx, this);
+        this.votePoll = votePoll.votePollFactory(ctx, this);
         this.custom = custom.customFactory(ctx, this);
     }
 }

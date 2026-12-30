@@ -130,6 +130,7 @@ export type { UpdateQuickMessagePayload, UpdateQuickMessageResponse } from "./ap
 export type { UpdateSettingsResponse, UpdateSettingsType } from "./apis/updateSettings.js";
 export type { FileData, ImageData, UploadAttachmentResponse, UploadAttachmentType, UploadAttachmentImageResponse, UploadAttachmentVideoResponse, UploadAttachmentFileResponse } from "./apis/uploadAttachment.js";
 export type { UploadProductPhotoPayload, UploadProductPhotoResponse } from "./apis/uploadProductPhoto.js";
+export type { VotePollResponse } from "./apis/votePoll.js";
 export type { CustomAPICallback, CustomAPIProps } from "./apis/custom.js";
 export { CloseReason } from "./apis/listen.js";
 export { LoginQRCallbackEventType } from "./apis/loginQR.js";
