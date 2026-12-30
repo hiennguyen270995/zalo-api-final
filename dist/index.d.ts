@@ -67,6 +67,7 @@ export type { GetReminderResponse } from "./apis/getReminder.js";
 export type { GetReminderResponsesResponse } from "./apis/getReminderResponses.js";
 export type { GetFriendRequestStatusResponse } from "./apis/getFriendRequestStatus.js";
 export type { GetSentFriendRequestResponse } from "./apis/getSentFriendRequest.js";
+export type { GetStickerCategoriesResponse } from "./apis/getStickerCategories.js";
 export type { StickerDetail, StickerDetailResponse } from "./apis/getStickersDetail.js";
 export type { GetStickerSuggestedKeywordsResponse } from "./apis/getStickerSuggestedKeywords.js";
 export type { GetUnreadMarkResponse, UnreadMark } from "./apis/getUnreadMark.js";

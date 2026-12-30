@@ -81,6 +81,7 @@
 * [getPollDetail](api/getpolldetail.md)
 * [getQR](api/getqr.md)
 * [getQuickMessage](api/getquickmessage.md)
+* [getStickerCategories](api/getstickercategories.md)
 * [getStickers](api/getstickers.md)
 * [getStickersDetail](api/getstickersdetail.md)
 * [getStickerSuggestedKeywords](api/getstickersuggestedkeywords.md)

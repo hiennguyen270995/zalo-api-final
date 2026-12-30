@@ -72,6 +72,7 @@ import { getReceivedFriendRequestsFactory } from "./apis/getReceivedFriendReques
 import { getReminderFactory } from "./apis/getReminder.js";
 import { getReminderResponsesFactory } from "./apis/getReminderResponses.js";
 import { getSentFriendRequestFactory } from "./apis/getSentFriendRequest.js";
+import { getStickerCategoriesFactory } from "./apis/getStickerCategories.js";
 import { getStickersFactory } from "./apis/getStickers.js";
 import { getStickersDetailFactory } from "./apis/getStickersDetail.js";
 import { getStickerSuggestedKeywordsFactory } from "./apis/getStickerSuggestedKeywords.js";
@@ -298,6 +299,7 @@ export class API {
         this.getReminder = getReminderFactory(ctx, this);
         this.getReminderResponses = getReminderResponsesFactory(ctx, this);
         this.getSentFriendRequest = getSentFriendRequestFactory(ctx, this);
+        this.getStickerCategories = getStickerCategoriesFactory(ctx, this);
         this.getStickers = getStickersFactory(ctx, this);
         this.getStickersDetail = getStickersDetailFactory(ctx, this);
         this.getStickerSuggestedKeywords = getStickerSuggestedKeywordsFactory(ctx, this);
