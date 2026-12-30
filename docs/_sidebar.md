@@ -91,6 +91,7 @@
   * [removeUnreadMark](api/removeunreadmark.md)
   * [removeUserFromGroup](api/removeuserfromgroup.md)
   * [resetHiddenConversPin](api/resethiddenconverspin.md)
+  * [searchSticker](api/searchsticker.md)
   * [sendCard](api/sendcard.md)
   * [sendDeliveredEvent](api/senddeliveredevent.md)
   * [sendFriendRequest](api/sendfriendrequest.md)

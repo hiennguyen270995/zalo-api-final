@@ -93,6 +93,7 @@ import { removeUserFromGroupFactory } from "./apis/removeUserFromGroup.js";
 import { resetHiddenConversPinFactory } from "./apis/resetHiddenConversPin.js";
 import { reuseAvatarFactory } from "./apis/reuseAvatar.js";
 import { reviewPendingMemberRequestFactory } from "./apis/reviewPendingMemberRequest.js";
+import { searchStickerFactory } from "./apis/searchSticker.js";
 import { sendBankCardFactory } from "./apis/sendBankCard.js";
 import { sendCardFactory } from "./apis/sendCard.js";
 import { sendDeliveredEventFactory } from "./apis/sendDeliveredEvent.js";
@@ -255,6 +256,7 @@ export declare class API {
     resetHiddenConversPin: ReturnType<typeof resetHiddenConversPinFactory>;
     reuseAvatar: ReturnType<typeof reuseAvatarFactory>;
     reviewPendingMemberRequest: ReturnType<typeof reviewPendingMemberRequestFactory>;
+    searchSticker: ReturnType<typeof searchStickerFactory>;
     sendBankCard: ReturnType<typeof sendBankCardFactory>;
     sendCard: ReturnType<typeof sendCardFactory>;
     sendDeliveredEvent: ReturnType<typeof sendDeliveredEventFactory>;

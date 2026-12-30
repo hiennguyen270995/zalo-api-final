@@ -70,6 +70,7 @@
 - [removeUnreadMark](removeunreadmark.md): Xóa dấu đánh chưa đọc
 - [removeUserFromGroup](removeuserfromgroup.md): Xóa thành viên khỏi nhóm
 - [resetHiddenConversPin](resethiddenconverspin.md): Đặt lại mã PIN trò chuyện ẩn. Khi đặt lại mã PIN, tất cả trò chuyện đang được ẩn sẽ bị xoá (bao gồm toàn bộ nội dung cuộc trò chuyện)
+- [searchSticker](searchsticker.md): Tìm sticker theo từ khóa (kèm bộ sticker và loại)
 - [sendCard](sendcard.md): Gửi danh thiếp
 - [sendDeliveredEvent](senddeliveredevent.md): Gửi sự kiễn đã nhận tin nhắn
 - [sendFriendRequest](sendfriendrequest.md): Gửi lời mời kết bạn
