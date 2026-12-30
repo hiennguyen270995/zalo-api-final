@@ -71,6 +71,7 @@
   * [getGroupMembersInfo](api/getgroupmembersinfo.md)
   * [getHiddenConversPin](api/gethiddenconverspin.md)
   * [getLabels](api/getlabels.md)
+  * [getMultiUsersByPhones](api/getmultiusersbyphones.md)
   * [getMute](api/getmute.md)
   * [getOwnId](api/getownid.md)
   * [getPollDetail](api/getpolldetail.md)

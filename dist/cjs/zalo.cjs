@@ -63,6 +63,7 @@ var getHiddenConversations = require('./apis/getHiddenConversations.cjs');
 var getLabels = require('./apis/getLabels.cjs');
 var getListBoard = require('./apis/getListBoard.cjs');
 var getListReminder = require('./apis/getListReminder.cjs');
+var getMultiUsersByPhones = require('./apis/getMultiUsersByPhones.cjs');
 var getMute = require('./apis/getMute.cjs');
 var getOwnId = require('./apis/getOwnId.cjs');
 var getPendingGroupMembers = require('./apis/getPendingGroupMembers.cjs');
@@ -295,6 +296,7 @@ class API {
         this.getLabels = getLabels.getLabelsFactory(ctx, this);
         this.getListBoard = getListBoard.getListBoardFactory(ctx, this);
         this.getListReminder = getListReminder.getListReminderFactory(ctx, this);
+        this.getMultiUsersByPhones = getMultiUsersByPhones.getMultiUsersByPhonesFactory(ctx, this);
         this.getMute = getMute.getMuteFactory(ctx, this);
         this.getOwnId = getOwnId.getOwnIdFactory(ctx, this);
         this.getPendingGroupMembers = getPendingGroupMembers.getPendingGroupMembersFactory(ctx, this);

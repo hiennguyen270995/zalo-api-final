@@ -59,6 +59,7 @@ import { getHiddenConversationsFactory } from "./apis/getHiddenConversations.js"
 import { getLabelsFactory } from "./apis/getLabels.js";
 import { getListBoardFactory } from "./apis/getListBoard.js";
 import { getListReminderFactory } from "./apis/getListReminder.js";
+import { getMultiUsersByPhonesFactory } from "./apis/getMultiUsersByPhones.js";
 import { getMuteFactory } from "./apis/getMute.js";
 import { getOwnIdFactory } from "./apis/getOwnId.js";
 import { getPendingGroupMembersFactory } from "./apis/getPendingGroupMembers.js";
@@ -229,6 +230,7 @@ export declare class API {
     getLabels: ReturnType<typeof getLabelsFactory>;
     getListBoard: ReturnType<typeof getListBoardFactory>;
     getListReminder: ReturnType<typeof getListReminderFactory>;
+    getMultiUsersByPhones: ReturnType<typeof getMultiUsersByPhonesFactory>;
     getMute: ReturnType<typeof getMuteFactory>;
     getOwnId: ReturnType<typeof getOwnIdFactory>;
     getPendingGroupMembers: ReturnType<typeof getPendingGroupMembersFactory>;

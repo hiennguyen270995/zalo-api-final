@@ -50,6 +50,7 @@
 - [getGroupMembersInfo](getgroupmembersinfo.md): Lấy thông tin của thành viên trong nhóm
 - [getHiddenConversPin](gethiddenconverspin.md): Lấy danh sách cuộc trò chuyện đã ẩn bằng Pin
 - [getLabels](getlabels.md): Lấy danh sách thẻ phân loại
+- [getMultiUsersByPhones](getmultiusersbyphones.md): Tìm nhiều người dùng qua số điện thoại trong một lần gọi
 - [getMute](getmute.md): Lấy danh sách người dùng bị tắt thông báo
 - [getOwnId](getownid.md): Lấy id của tài khoản đã đăng nhập
 - [getPollDetail](getpolldetail.md): Lấy thông tin của cuộc bình chọn

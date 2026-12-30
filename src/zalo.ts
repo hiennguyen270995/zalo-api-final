@@ -69,6 +69,7 @@ import { getHiddenConversationsFactory } from "./apis/getHiddenConversations.js"
 import { getLabelsFactory } from "./apis/getLabels.js";
 import { getListBoardFactory } from "./apis/getListBoard.js";
 import { getListReminderFactory } from "./apis/getListReminder.js";
+import { getMultiUsersByPhonesFactory } from "./apis/getMultiUsersByPhones.js";
 import { getMuteFactory } from "./apis/getMute.js";
 import { getOwnIdFactory } from "./apis/getOwnId.js";
 import { getPendingGroupMembersFactory } from "./apis/getPendingGroupMembers.js";
@@ -353,6 +354,7 @@ export class API {
     public getLabels: ReturnType<typeof getLabelsFactory>;
     public getListBoard: ReturnType<typeof getListBoardFactory>;
     public getListReminder: ReturnType<typeof getListReminderFactory>;
+    public getMultiUsersByPhones: ReturnType<typeof getMultiUsersByPhonesFactory>;
     public getMute: ReturnType<typeof getMuteFactory>;
     public getOwnId: ReturnType<typeof getOwnIdFactory>;
     public getPendingGroupMembers: ReturnType<typeof getPendingGroupMembersFactory>;
@@ -489,6 +491,7 @@ export class API {
         this.getLabels = getLabelsFactory(ctx, this);
         this.getListBoard = getListBoardFactory(ctx, this);
         this.getListReminder = getListReminderFactory(ctx, this);
+        this.getMultiUsersByPhones = getMultiUsersByPhonesFactory(ctx, this);
         this.getMute = getMuteFactory(ctx, this);
         this.getOwnId = getOwnIdFactory(ctx, this);
         this.getPendingGroupMembers = getPendingGroupMembersFactory(ctx, this);
