@@ -58,6 +58,7 @@
     "dependencies": {
         "crypto-js": "^4.2.0",
         "form-data": "^4.0.4",
+        "fzstd": "0.1.1",
         "json-bigint": "^1.0.0",
         "pako": "^2.1.0",
         "semver": "^7.6.3",
