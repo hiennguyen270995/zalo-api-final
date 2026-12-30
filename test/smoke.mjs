@@ -186,12 +186,37 @@ export async function runChecks(
     return total;
 }
 
+/**
+ * Nhận các dạng cookie hay gặp: mảng, { cookies: [...] }, { tên: giá trị }, { khóa: cookie }.
+ * Dạng lạ thì báo kiểu dữ liệu, không in giá trị.
+ */
+export function toCookieArray(input) {
+    if (!input) return [];
+    if (Array.isArray(input)) return input;
+    if (typeof input !== "object") throw new Error(`cookie phải là JSON, đang là ${typeof input}`);
+    if (input.cookies) return toCookieArray(input.cookies);
+    const entries = Object.entries(input);
+    if (entries.every(([, value]) => typeof value === "string"))
+        return entries.map(([name, value]) => ({ name, value, domain: "zalo.me", path: "/", secure: true }));
+    if (entries.every(([, value]) => value && typeof value === "object" && (value.name || value.key)))
+        return entries.map(([, value]) => value);
+    const types = [...new Set(entries.map(([, value]) => (Array.isArray(value) ? "array" : typeof value)))];
+    throw new Error(`không nhận ra dạng cookie: object ${entries.length} khóa, kiểu giá trị: ${types.join(", ")}`);
+}
+
 async function main() {
     const { test: config = {}, ...credentials } = JSON.parse(fs.readFileSync(FILE, "utf8"));
-    const cookies = Array.isArray(credentials.cookie) ? credentials.cookie : credentials.cookie?.cookies;
-    if (!credentials.imei || !credentials.userAgent || !cookies?.length) {
-        throw new Error("test/credentials.json còn thiếu imei, userAgent hoặc cookie");
-    }
+    const cookies = toCookieArray(credentials.cookie ?? credentials.cookies);
+    credentials.cookie = cookies;
+    // Chỉ nêu tên trường và kiểu dữ liệu, không in giá trị
+    const missing = ["imei", "userAgent"].filter((key) => !credentials[key]);
+    if (!cookies.length) missing.push("cookie");
+    if (missing.length) throw new Error(`test/credentials.json còn thiếu: ${missing.join(", ")}`);
+    // Thiếu cookie phiên thì Zalo luôn từ chối (mã 102): báo trước khi gọi
+    const noSession = ["zpsid", "zpw_sek"].filter(
+        (name) => !cookies.some((c) => (c.name ?? c.key) === name && c.value),
+    );
+    if (noSession.length) throw new Error(`cookie thiếu ${noSession.join(", ")}: hãy xuất lại toàn bộ cookie`);
     const api = await new Zalo({ logging: false, checkUpdate: false }).login(credentials);
     console.log("Đăng nhập thành công\n");
     const total = await runChecks(api, { ...config, poll: process.argv.includes("--poll") });
