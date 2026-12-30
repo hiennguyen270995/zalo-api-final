@@ -4,6 +4,7 @@ import toughCookie from "tough-cookie";
 import { acceptFriendRequestFactory } from "./apis/acceptFriendRequest.js";
 import { addGroupBlockedMemberFactory } from "./apis/addGroupBlockedMember.js";
 import { addGroupDeputyFactory } from "./apis/addGroupDeputy.js";
+import { addPollOptionsFactory } from "./apis/addPollOptions.js";
 import { addQuickMessageFactory } from "./apis/addQuickMessage.js";
 import { addReactionFactory } from "./apis/addReaction.js";
 import { addUnreadMarkFactory } from "./apis/addUnreadMark.js";
@@ -178,6 +179,7 @@ export declare class API {
     acceptFriendRequest: ReturnType<typeof acceptFriendRequestFactory>;
     addGroupBlockedMember: ReturnType<typeof addGroupBlockedMemberFactory>;
     addGroupDeputy: ReturnType<typeof addGroupDeputyFactory>;
+    addPollOptions: ReturnType<typeof addPollOptionsFactory>;
     addQuickMessage: ReturnType<typeof addQuickMessageFactory>;
     addReaction: ReturnType<typeof addReactionFactory>;
     addUnreadMark: ReturnType<typeof addUnreadMarkFactory>;

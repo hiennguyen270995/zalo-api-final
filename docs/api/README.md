@@ -3,6 +3,7 @@
 - [acceptFriendRequest](acceptfriendrequest.md): Chấp nhận lời mời kết bạn
 - [addGroupBlockedMember](addgroupblockedmember.md): Thêm người dùng vào danh sách chặn của nhóm
 - [addGroupDeputy](addgroupdeputy.md): Thêm phó nhóm
+- [addPollOptions](addpolloptions.md): Thêm lựa chọn vào cuộc bình chọn
 - [addQuickMessage](addquickmessage.md): Thêm tin nhắn nhanh
 - [addReaction](addreaction.md): Thả cảm xúc tin nhắn
 - [addUnreadMark](addunreadmark.md): Đánh dấu chưa đọc

@@ -6,6 +6,7 @@ export * from "./zalo.js";
 export type { AcceptFriendRequestResponse } from "./apis/acceptFriendRequest.js";
 export type { AddGroupBlockedMemberResponse } from "./apis/addGroupBlockedMember.js";
 export type { AddGroupDeputyResponse } from "./apis/addGroupDeputy.js";
+export type { AddPollOptionsPayload, AddPollOptionsResponse } from "./apis/addPollOptions.js";
 export type { AddQuickMessagePayload, AddQuickMessageResponse } from "./apis/addQuickMessage.js";
 export type { AddReactionDestination, AddReactionResponse, CustomReaction } from "./apis/addReaction.js";
 export type { AddUnreadMarkResponse } from "./apis/addUnreadMark.js";

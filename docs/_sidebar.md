@@ -24,6 +24,7 @@
   * [acceptFriendRequest](api/acceptfriendrequest.md)
   * [addGroupBlockedMember](api/addgroupblockedmember.md)
   * [addGroupDeputy](api/addgroupdeputy.md)
+  * [addPollOptions](api/addpolloptions.md)
   * [addQuickMessage](api/addquickmessage.md)
   * [addReaction](api/addreaction.md)
   * [addUnreadMark](api/addunreadmark.md)

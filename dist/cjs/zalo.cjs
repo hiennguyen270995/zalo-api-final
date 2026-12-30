@@ -8,6 +8,7 @@ var toughCookie = require('tough-cookie');
 var acceptFriendRequest = require('./apis/acceptFriendRequest.cjs');
 var addGroupBlockedMember = require('./apis/addGroupBlockedMember.cjs');
 var addGroupDeputy = require('./apis/addGroupDeputy.cjs');
+var addPollOptions = require('./apis/addPollOptions.cjs');
 var addQuickMessage = require('./apis/addQuickMessage.cjs');
 var addReaction = require('./apis/addReaction.cjs');
 var addUnreadMark = require('./apis/addUnreadMark.cjs');
@@ -244,6 +245,7 @@ class API {
         this.acceptFriendRequest = acceptFriendRequest.acceptFriendRequestFactory(ctx, this);
         this.addGroupBlockedMember = addGroupBlockedMember.addGroupBlockedMemberFactory(ctx, this);
         this.addGroupDeputy = addGroupDeputy.addGroupDeputyFactory(ctx, this);
+        this.addPollOptions = addPollOptions.addPollOptionsFactory(ctx, this);
         this.addQuickMessage = addQuickMessage.addQuickMessageFactory(ctx, this);
         this.addReaction = addReaction.addReactionFactory(ctx, this);
         this.addUnreadMark = addUnreadMark.addUnreadMarkFactory(ctx, this);
