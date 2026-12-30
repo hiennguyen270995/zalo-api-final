@@ -201,7 +201,7 @@ async function collectBatches(channel, zproto, identityKey, settings) {
  * @throws {ZaloSyncError} Zalo từ chối, điện thoại từ chối, hết giờ hoặc không giải mã được
  */
 export async function runSyncSession(http, channel, zproto, identityKey, settings) {
-    var _a;
+    var _a, _b;
     const { ephemeralKey, batches } = await collectBatches(channel, zproto, identityKey, settings);
     const errors = [];
     const usable = [];
@@ -212,7 +212,7 @@ export async function runSyncSession(http, channel, zproto, identityKey, setting
             continue;
         }
         for (const scope of (_a = batch.scopes) !== null && _a !== void 0 ? _a : [])
-            errors.push({ partition: scope.partition, code: Number(batch.err) });
+            errors.push({ partition: scope.partition, code: Number((_b = batch.err) !== null && _b !== void 0 ? _b : -1) });
     }
     const files = await Promise.all(usable.map(async ({ metadata, url }) => ({ metadata, chunks: splitChunks(await download(http, url)) })));
     const plaintexts = [];

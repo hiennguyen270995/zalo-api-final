@@ -95,7 +95,7 @@ await api.addUserToGroup(userId3, group.groupId);
 
 | Nhóm chức năng | Phương thức tiêu biểu |
 |---|---|
-| Tin nhắn | `sendMessage`, `sendSticker`, `sendVideo`, `sendVoice`, `forwardMessage`, `undo`, `addReaction` |
+| Tin nhắn | `sendMessage`, `sendSticker`, `sendVideo`, `sendVoice`, `forwardMessage`, `undo`, `addReaction`, `syncMessagesFromPhone` |
 | Bạn bè | `getAllFriends`, `findUser`, `getMultiUsersByPhones`, `sendFriendRequest`, `blockUser` |
 | Nhóm | `createGroup`, `addUserToGroup`, `getGroupInfo`, `getRelatedFriendGroup`, `getCloudMessage` |
 | Bình chọn | `createPoll`, `votePoll`, `addPollOptions`, `sharePoll`, `lockPoll` |
@@ -112,6 +112,8 @@ pnpm test    # unit test với transport giả lập
 ```
 
 `pnpm test:smoke` gọi tới Zalo thật bằng tài khoản của bạn, xem [`test/smoke.mjs`](test/smoke.mjs) trước khi chạy.
+
+`pnpm test:sync-crypto` kiểm tra đồng bộ từ điện thoại còn khớp với bản web Zalo hiện tại, không cần đăng nhập. `pnpm test:sync-phone` đồng bộ thật với điện thoại của bạn.
 
 ## Đóng góp và báo lỗi
 

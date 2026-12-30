@@ -23,6 +23,7 @@
 - [createProductCatalog](createproductcatalog.md): Tạo sản phẩm trong danh mục
 - [createReminder](createreminder.md): Tạo nhắc hẹn
 - [custom](custom.md): api tùy chỉnh
+- [decryptGlobalID](decryptglobalid.md): Đổi id mã hóa của giao thức đồng bộ sang id thật
 - [deleteAutoReply](deleteautoreply.md): Xóa cấu hình tự động trả lời (dành cho zBusiness)
 - [deleteAvatar](deleteavatar.md): Xóa ảnh đại diện khỏi danh sách ảnh đại diện
 - [deleteCatalog](deletecatalog.md): Xóa danh mục sản phẩm (dành cho zBusiness)
@@ -93,6 +94,7 @@
 - [sendVideo](sendvideo.md): Gửi video
 - [sendVoice](sendvoice.md): Gửi đoạn hội thoại
 - [sharePoll](sharepoll.md): Chia sẻ cuộc bình chọn
+- [syncMessagesFromPhone](syncmessagesfromphone.md): Đồng bộ hội thoại và tin nhắn cũ từ điện thoại
 - [unblockUser](unblockuser.md): Bỏ chặn người dùng
 - [undo](undo.md): Thu hồi tin nhắn
 - [votePoll](votepoll.md): Bỏ phiếu hoặc rút phiếu trong cuộc bình chọn

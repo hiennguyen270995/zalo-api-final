@@ -219,11 +219,11 @@ function parseCookieString(input) {
     );
 }
 
-async function main() {
+/** Đăng nhập bằng test/credentials.json. Lỗi chỉ nêu tên trường và kiểu dữ liệu, không in giá trị */
+export async function login() {
     const { test: config = {}, ...credentials } = JSON.parse(fs.readFileSync(FILE, "utf8"));
     const cookies = toCookieArray(credentials.cookie ?? credentials.cookies);
     credentials.cookie = cookies;
-    // Chỉ nêu tên trường và kiểu dữ liệu, không in giá trị
     const missing = ["imei", "userAgent"].filter((key) => !credentials[key]);
     if (!cookies.length) missing.push("cookie");
     if (missing.length) throw new Error(`test/credentials.json còn thiếu: ${missing.join(", ")}`);
@@ -234,16 +234,23 @@ async function main() {
     if (noSession.length) throw new Error(`cookie thiếu ${noSession.join(", ")}: hãy xuất lại toàn bộ cookie`);
     const api = await new Zalo({ logging: false, checkUpdate: false }).login(credentials);
     console.log("Đăng nhập thành công\n");
+    return { api, config };
+}
+
+export function reportFailure(error) {
+    // Lỗi JSON.parse có thể trích nội dung file (cookie): không in nguyên văn
+    const message = error instanceof SyntaxError ? "test/credentials.json không phải JSON hợp lệ" : error.message;
+    console.error(`Không chạy được: ${message}`);
+    process.exitCode = 1;
+}
+
+async function main() {
+    const { api, config } = await login();
     const total = await runChecks(api, { ...config, poll: process.argv.includes("--poll") });
     console.log(`\nĐạt ${total.passed}, lỗi ${total.failed}, bỏ qua ${total.skipped}`);
     if (total.failed) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-    main().catch((error) => {
-        // Lỗi JSON.parse có thể trích nội dung file (cookie): không in nguyên văn
-        const message = error instanceof SyntaxError ? "test/credentials.json không phải JSON hợp lệ" : error.message;
-        console.error(`Không chạy được: ${message}`);
-        process.exitCode = 1;
-    });
+    main().catch(reportFailure);
 }

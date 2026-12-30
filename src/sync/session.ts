@@ -259,7 +259,8 @@ export async function runSyncSession(
             usable.push({ metadata: Number(batch.batchType) === BatchType.MetadataEmbedded, url: batch.msgUrl });
             continue;
         }
-        for (const scope of batch.scopes ?? []) errors.push({ partition: scope.partition, code: Number(batch.err) });
+        for (const scope of batch.scopes ?? [])
+            errors.push({ partition: scope.partition, code: Number(batch.err ?? -1) });
     }
 
     const files = await Promise.all(

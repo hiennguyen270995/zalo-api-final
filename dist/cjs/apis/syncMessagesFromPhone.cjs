@@ -119,9 +119,8 @@ const syncMessagesFromPhoneFactory = utils.apiFactory()((api, ctx, utils) => {
             const buildConversations = async (entries, messagesByPartition) => {
                 var _a;
                 const messagesOf = (partition) => { var _a, _b; return [...((_b = (_a = messagesByPartition.get(partition)) === null || _a === void 0 ? void 0 : _a.values()) !== null && _b !== void 0 ? _b : [])]; };
-                const ids = new Set();
-                for (const [partition, conversation] of entries) {
-                    ids.add(conversation.convId);
+                const ids = new Set(entries.map(([, conversation]) => conversation.convId));
+                for (const [partition] of entries) {
                     for (const { senderId, meta } of messagesOf(partition)) {
                         ids.add(senderId);
                         if (meta === null || meta === void 0 ? void 0 : meta.quote)

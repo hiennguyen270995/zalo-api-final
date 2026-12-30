@@ -237,9 +237,8 @@ export const syncMessagesFromPhoneFactory = apiFactory<SyncMessagesFromPhoneResp
             ): Promise<SyncedConversation[]> => {
                 const messagesOf = (partition: string) => [...(messagesByPartition.get(partition)?.values() ?? [])];
 
-                const ids = new Set<string>();
-                for (const [partition, conversation] of entries) {
-                    ids.add(conversation.convId);
+                const ids = new Set(entries.map(([, conversation]) => conversation.convId));
+                for (const [partition] of entries) {
                     for (const { senderId, meta } of messagesOf(partition)) {
                         ids.add(senderId);
                         if (meta?.quote) ids.add(meta.quote.ownerId);
