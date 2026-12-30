@@ -55,6 +55,7 @@
 - [getQR](getqr.md): Lấy mã QR của bạn bè
 - [getQuickMessage](getquickmessage.md): Lấy danh sách tin nhắn nhanh
 - [getStickerCategories](getstickercategories.md): Lấy danh sách bộ sticker của tài khoản
+- [getStickerCategoryDetail](getstickercategorydetail.md): Lấy các sticker trong một bộ
 - [getStickerCategoryInfo](getstickercategoryinfo.md): Lấy thông tin một bộ sticker
 - [getStickers](getstickers.md): Tìm sticker bằng từ khóa
 - [getStickersDetail](getstickersdetail.md): Lấy thông tin của các sticker

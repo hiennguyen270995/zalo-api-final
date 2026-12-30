@@ -71,6 +71,7 @@ import { getReminderFactory } from "./apis/getReminder.js";
 import { getReminderResponsesFactory } from "./apis/getReminderResponses.js";
 import { getSentFriendRequestFactory } from "./apis/getSentFriendRequest.js";
 import { getStickerCategoriesFactory } from "./apis/getStickerCategories.js";
+import { getStickerCategoryDetailFactory } from "./apis/getStickerCategoryDetail.js";
 import { getStickerCategoryInfoFactory } from "./apis/getStickerCategoryInfo.js";
 import { getStickersFactory } from "./apis/getStickers.js";
 import { getStickersDetailFactory } from "./apis/getStickersDetail.js";
@@ -238,6 +239,7 @@ export declare class API {
     getReminderResponses: ReturnType<typeof getReminderResponsesFactory>;
     getSentFriendRequest: ReturnType<typeof getSentFriendRequestFactory>;
     getStickerCategories: ReturnType<typeof getStickerCategoriesFactory>;
+    getStickerCategoryDetail: ReturnType<typeof getStickerCategoryDetailFactory>;
     getStickerCategoryInfo: ReturnType<typeof getStickerCategoryInfoFactory>;
     getStickers: ReturnType<typeof getStickersFactory>;
     getStickersDetail: ReturnType<typeof getStickersDetailFactory>;

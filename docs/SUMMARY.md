@@ -82,6 +82,7 @@
 * [getQR](api/getqr.md)
 * [getQuickMessage](api/getquickmessage.md)
 * [getStickerCategories](api/getstickercategories.md)
+* [getStickerCategoryDetail](api/getstickercategorydetail.md)
 * [getStickerCategoryInfo](api/getstickercategoryinfo.md)
 * [getStickers](api/getstickers.md)
 * [getStickersDetail](api/getstickersdetail.md)

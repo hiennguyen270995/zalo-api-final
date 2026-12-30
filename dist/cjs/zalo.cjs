@@ -75,6 +75,7 @@ var getReminder = require('./apis/getReminder.cjs');
 var getReminderResponses = require('./apis/getReminderResponses.cjs');
 var getSentFriendRequest = require('./apis/getSentFriendRequest.cjs');
 var getStickerCategories = require('./apis/getStickerCategories.cjs');
+var getStickerCategoryDetail = require('./apis/getStickerCategoryDetail.cjs');
 var getStickerCategoryInfo = require('./apis/getStickerCategoryInfo.cjs');
 var getStickers = require('./apis/getStickers.cjs');
 var getStickersDetail = require('./apis/getStickersDetail.cjs');
@@ -304,6 +305,7 @@ class API {
         this.getReminderResponses = getReminderResponses.getReminderResponsesFactory(ctx, this);
         this.getSentFriendRequest = getSentFriendRequest.getSentFriendRequestFactory(ctx, this);
         this.getStickerCategories = getStickerCategories.getStickerCategoriesFactory(ctx, this);
+        this.getStickerCategoryDetail = getStickerCategoryDetail.getStickerCategoryDetailFactory(ctx, this);
         this.getStickerCategoryInfo = getStickerCategoryInfo.getStickerCategoryInfoFactory(ctx, this);
         this.getStickers = getStickers.getStickersFactory(ctx, this);
         this.getStickersDetail = getStickersDetail.getStickersDetailFactory(ctx, this);
