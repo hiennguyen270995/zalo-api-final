@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import test from "node:test";
 import { startPhone } from "./fakePhone.mjs";
-import { builds, createApi } from "./helper.mjs";
+import { builds, createApi, gidResponse } from "./helper.mjs";
 
 /** 65 hội thoại (3 đợt tin: 30 + 30 + 5), hội thoại chẵn là nhóm */
 const CONVERSATIONS = Array.from({ length: 65 }, (_, i) => ({
@@ -24,13 +24,13 @@ const MESSAGES = Object.fromEntries(
 
 async function connect(t, sdk, { decrypt, ...phoneOptions } = {}) {
     const phone = await startPhone({ conversations: CONVERSATIONS, messages: MESSAGES, ...phoneOptions });
-    const { api, requests } = createApi(sdk, { fetch: phone.fetch, wsUrl: phone.url });
     const asked = [];
-    // Danh sách id thay đổi theo từng lần gọi nên trả lời trực tiếp thay vì qua reply cố định
-    api.decryptGlobalID = async (ids) => {
+    const resolve = (ids) => {
         asked.push(ids);
         return decrypt ? decrypt(ids) : Object.fromEntries(ids.map((id) => [id, `real-${id}`]));
     };
+    const fetch = (url) => (url.includes("/api/gid/decrypt") ? gidResponse(url, resolve) : phone.fetch(url));
+    const { api, requests } = createApi(sdk, { fetch, wsUrl: phone.url });
     api.listener.on("error", () => {});
     const start = async () => {
         const ready = once(api.listener, "cipher_key");

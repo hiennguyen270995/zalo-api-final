@@ -28,6 +28,7 @@ export const decryptGlobalIDFactory = apiFactory<DecryptGlobalIDResponse>()((api
             method: "GET",
         });
 
-        return utils.resolve(response);
+        // Zalo wraps the map one level deeper than other APIs: { data: { [encrypted ID]: real ID } }
+        return utils.resolve(response, ({ data }) => (data as { data?: DecryptGlobalIDResponse } | null)?.data ?? {});
     };
 });

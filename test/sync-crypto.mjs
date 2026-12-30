@@ -10,7 +10,7 @@ import { once } from "node:events";
 import { pathToFileURL } from "node:url";
 import { loadPhoneCrypto } from "./phoneCrypto.mjs";
 import { startPhone } from "./unit/fakePhone.mjs";
-import { builds, createApi } from "./unit/helper.mjs";
+import { builds, createApi, gidResponse } from "./unit/helper.mjs";
 
 const ZALO_WEB = "https://chat.zalo.me/";
 const USER_AGENT =
@@ -67,8 +67,9 @@ async function main() {
             ]),
         );
         const phone = await startPhone({ conversations, messages, pages, crypto: realCrypto(wasm) });
-        const { api } = createApi(sdk, { fetch: phone.fetch, wsUrl: phone.url });
-        api.decryptGlobalID = async (ids) => Object.fromEntries(ids.map((id) => [id, id]));
+        const resolve = (ids) => Object.fromEntries(ids.map((id) => [id, id]));
+        const fetch = (url) => (url.includes("/api/gid/decrypt") ? gidResponse(url, resolve) : phone.fetch(url));
+        const { api } = createApi(sdk, { fetch, wsUrl: phone.url });
         try {
             const ready = once(api.listener, "cipher_key");
             api.listener.start();

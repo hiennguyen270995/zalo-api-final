@@ -97,6 +97,16 @@ export async function runChecks(
         });
     } else skip("getMultiUsersByPhones", "chưa điền test.phones");
 
+    await check("decryptGlobalID", async () => {
+        const ids = await api.decryptGlobalID(["abc", "def"]);
+        assert.deepEqual(Object.keys(ids).sort(), ["abc", "def"], "Zalo đổi dạng dữ liệu trả về");
+        assert.ok(
+            Object.values(ids).every((id) => typeof id === "string"),
+            "id không phải chuỗi",
+        );
+        return "đúng dạng { id mã hóa: id thật }";
+    });
+
     await check("getRelatedFriendGroup", async () => {
         const friends = await api.getAllFriends();
         const ids = friends.slice(0, 5).map((friend) => String(friend.userId));

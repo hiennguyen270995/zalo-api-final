@@ -78,6 +78,14 @@ export function createApi(
     return { api, requests };
 }
 
+/** Trả lời /api/gid/decrypt đúng dạng thật của Zalo: { data: { [id mã hóa]: id thật } } */
+export function gidResponse(url, resolve) {
+    const { params } = parseRequest(url);
+    const data = { data: resolve(JSON.parse(params.globalUids)) };
+    const body = encodeAES(SECRET_KEY, JSON.stringify({ error_code: 0, error_message: "", data }));
+    return new Response(JSON.stringify({ error_code: 0, error_message: "", data: body }));
+}
+
 function parseRequest(rawUrl, options = {}) {
     const url = new URL(rawUrl);
     const method = options.method ?? "GET";
