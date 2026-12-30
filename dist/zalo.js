@@ -142,6 +142,7 @@ import { votePollFactory } from "./apis/votePoll.js";
 import { ZaloApiError } from "./Errors/ZaloApiError.js";
 import { checkUpdate } from "./update.js";
 import { customFactory } from "./apis/custom.js";
+import { decryptGlobalIDFactory } from "./apis/decryptGlobalID.js";
 export class Zalo {
     constructor(options = {}) {
         this.options = options;
@@ -376,5 +377,6 @@ export class API {
         this.uploadProductPhoto = uploadProductPhotoFactory(ctx, this);
         this.votePoll = votePollFactory(ctx, this);
         this.custom = customFactory(ctx, this);
+        this.decryptGlobalID = decryptGlobalIDFactory(ctx, this);
     }
 }

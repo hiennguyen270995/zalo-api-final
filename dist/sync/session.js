@@ -206,8 +206,8 @@ export async function runSyncSession(http, channel, zproto, identityKey, setting
     const errors = [];
     const usable = [];
     for (const batch of batches) {
-        // err có thể là số hoặc chuỗi số
-        if (Number(batch.err) === 0 && batch.msgUrl) {
+        // err có thể là số hoặc chuỗi số; thiếu err thì coi là lỗi
+        if (batch.err != null && Number(batch.err) === 0 && batch.msgUrl) {
             usable.push({ metadata: Number(batch.batchType) === BatchType.MetadataEmbedded, url: batch.msgUrl });
             continue;
         }

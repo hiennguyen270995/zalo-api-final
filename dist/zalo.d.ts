@@ -138,6 +138,7 @@ import { uploadAttachmentFactory } from "./apis/uploadAttachment.js";
 import { uploadProductPhotoFactory } from "./apis/uploadProductPhoto.js";
 import { votePollFactory } from "./apis/votePoll.js";
 import { customFactory } from "./apis/custom.js";
+import { decryptGlobalIDFactory } from "./apis/decryptGlobalID.js";
 export type Cookie = {
     domain: string;
     expirationDate: number;
@@ -313,5 +314,6 @@ export declare class API {
     uploadProductPhoto: ReturnType<typeof uploadProductPhotoFactory>;
     votePoll: ReturnType<typeof votePollFactory>;
     custom: ReturnType<typeof customFactory>;
+    decryptGlobalID: ReturnType<typeof decryptGlobalIDFactory>;
     constructor(ctx: ContextSession, zpwServiceMap: ZPWServiceMap, wsUrls: string[]);
 }

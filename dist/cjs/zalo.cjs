@@ -144,6 +144,7 @@ var votePoll = require('./apis/votePoll.cjs');
 var ZaloApiError = require('./Errors/ZaloApiError.cjs');
 var update = require('./update.cjs');
 var custom = require('./apis/custom.cjs');
+var decryptGlobalID = require('./apis/decryptGlobalID.cjs');
 
 class Zalo {
     constructor(options = {}) {
@@ -379,6 +380,7 @@ class API {
         this.uploadProductPhoto = uploadProductPhoto.uploadProductPhotoFactory(ctx, this);
         this.votePoll = votePoll.votePollFactory(ctx, this);
         this.custom = custom.customFactory(ctx, this);
+        this.decryptGlobalID = decryptGlobalID.decryptGlobalIDFactory(ctx, this);
     }
 }
 

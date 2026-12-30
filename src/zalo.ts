@@ -152,6 +152,7 @@ import { ZaloApiError } from "./Errors/ZaloApiError.js";
 import { checkUpdate } from "./update.js";
 
 import { customFactory } from "./apis/custom.js";
+import { decryptGlobalIDFactory } from "./apis/decryptGlobalID.js";
 
 export type Cookie = {
     domain: string;
@@ -438,6 +439,7 @@ export class API {
     public votePoll: ReturnType<typeof votePollFactory>;
 
     public custom: ReturnType<typeof customFactory>;
+    public decryptGlobalID: ReturnType<typeof decryptGlobalIDFactory>;
 
     constructor(ctx: ContextSession, zpwServiceMap: ZPWServiceMap, wsUrls: string[]) {
         this.zpwServiceMap = zpwServiceMap;
@@ -580,5 +582,6 @@ export class API {
         this.votePoll = votePollFactory(ctx, this);
 
         this.custom = customFactory(ctx, this);
+        this.decryptGlobalID = decryptGlobalIDFactory(ctx, this);
     }
 }

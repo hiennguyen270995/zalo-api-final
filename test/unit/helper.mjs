@@ -28,9 +28,13 @@ function serviceMap(missing) {
 
 /**
  * @param sdk bản build (builds.esm / builds.cjs)
+ * @param fetch (url, options) => Response | undefined: tự trả lời một số địa chỉ, không ghi vào requests
  * @param reply dữ liệu Zalo trả, hoặc { error: { code, message } }, hoặc { status } để giả lỗi HTTP
  */
-export function createApi(sdk, { reply = {}, language = "vi", missing = [] } = {}) {
+export function createApi(
+    sdk,
+    { reply = {}, language = "vi", missing = [], fetch: route = null, wsUrl = "wss://ws.test" } = {},
+) {
     const requests = [];
     const ctx = {
         uid: "my-uid",
@@ -42,12 +46,18 @@ export function createApi(sdk, { reply = {}, language = "vi", missing = [] } = {
         API_TYPE: 30,
         API_VERSION: 665,
         uploadCallbacks: new Map(),
-        settings: { features: { socket: { retries: {} } } },
+        settings: {
+            features: {
+                socket: { retries: {}, ping_interval: 60000, close_and_retry_codes: [], rotate_error_codes: [] },
+            },
+        },
         options: {
             selfListen: false,
             checkUpdate: false,
             logging: false,
             polyfill: async (url, options) => {
+                const routed = await route?.(url, options);
+                if (routed) return routed;
                 requests.push(parseRequest(url, options));
                 if (reply?.status) return new Response("", { status: reply.status });
                 const body = reply?.error
@@ -64,7 +74,7 @@ export function createApi(sdk, { reply = {}, language = "vi", missing = [] } = {
             },
         },
     };
-    const api = new sdk.API(ctx, serviceMap(missing), ["wss://ws.test"]);
+    const api = new sdk.API(ctx, serviceMap(missing), [wsUrl]);
     return { api, requests };
 }
 
