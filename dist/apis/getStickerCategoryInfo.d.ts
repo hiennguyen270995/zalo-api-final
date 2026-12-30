@@ -1,0 +1,22 @@
+export type GetStickerCategoryInfoResponse = {
+    id: number;
+    name: string;
+    desc: string;
+    totalImage: number;
+    thumbUrl: string;
+    iconUrl: string;
+    iconPreview: string;
+    price: number;
+    group: number;
+    status: number;
+    version: number;
+    thumbImg: string;
+    source: string;
+    type: number;
+    sourceUrl: string;
+    permission: number;
+    expireTime: number;
+    is_hidden: number;
+    order: number;
+};
+export declare const getStickerCategoryInfoFactory: (ctx: import("../context.js").ContextBase, api: import("../zalo.js").API) => (cateId: number) => Promise<GetStickerCategoryInfoResponse>;
