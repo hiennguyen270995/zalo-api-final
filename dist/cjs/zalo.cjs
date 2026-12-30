@@ -101,6 +101,7 @@ var removeUserFromGroup = require('./apis/removeUserFromGroup.cjs');
 var resetHiddenConversPin = require('./apis/resetHiddenConversPin.cjs');
 var reuseAvatar = require('./apis/reuseAvatar.cjs');
 var reviewPendingMemberRequest = require('./apis/reviewPendingMemberRequest.cjs');
+var searchGiphyGif = require('./apis/searchGiphyGif.cjs');
 var searchSticker = require('./apis/searchSticker.cjs');
 var sendBankCard = require('./apis/sendBankCard.cjs');
 var sendCard = require('./apis/sendCard.cjs');
@@ -330,6 +331,7 @@ class API {
         this.resetHiddenConversPin = resetHiddenConversPin.resetHiddenConversPinFactory(ctx, this);
         this.reuseAvatar = reuseAvatar.reuseAvatarFactory(ctx, this);
         this.reviewPendingMemberRequest = reviewPendingMemberRequest.reviewPendingMemberRequestFactory(ctx, this);
+        this.searchGiphyGif = searchGiphyGif.searchGiphyGifFactory(ctx, this);
         this.searchSticker = searchSticker.searchStickerFactory(ctx, this);
         this.sendBankCard = sendBankCard.sendBankCardFactory(ctx, this);
         this.sendCard = sendCard.sendCardFactory(ctx, this);
