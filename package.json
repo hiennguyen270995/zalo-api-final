@@ -23,6 +23,7 @@
         "build:cjs": "rollup -c rollup.config.js",
         "build": "npm run build:clean && npm run build:esm && npm run build:cjs",
         "test": "node --test \"test/unit/*.spec.mjs\"",
+        "test:smoke": "node test/smoke.mjs",
         "test:feat": "node test/feat.ts",
         "prettier": "prettier --write .",
         "lint": "eslint .",
