@@ -53,6 +53,7 @@ var getContext = require('./apis/getContext.cjs');
 var getCookie = require('./apis/getCookie.cjs');
 var getFriendBoardList = require('./apis/getFriendBoardList.cjs');
 var getFriendRequestStatus = require('./apis/getFriendRequestStatus.cjs');
+var getGiphyGifTrending = require('./apis/getGiphyGifTrending.cjs');
 var getGroupBlockedMember = require('./apis/getGroupBlockedMember.cjs');
 var getGroupInfo = require('./apis/getGroupInfo.cjs');
 var getGroupLinkDetail = require('./apis/getGroupLinkDetail.cjs');
@@ -284,6 +285,7 @@ class API {
         this.getCookie = getCookie.getCookieFactory(ctx, this);
         this.getFriendBoardList = getFriendBoardList.getFriendBoardListFactory(ctx, this);
         this.getFriendRequestStatus = getFriendRequestStatus.getFriendRequestStatusFactory(ctx, this);
+        this.getGiphyGifTrending = getGiphyGifTrending.getGiphyGifTrendingFactory(ctx, this);
         this.getGroupBlockedMember = getGroupBlockedMember.getGroupBlockedMemberFactory(ctx, this);
         this.getGroupInfo = getGroupInfo.getGroupInfoFactory(ctx, this);
         this.getGroupLinkDetail = getGroupLinkDetail.getGroupLinkDetailFactory(ctx, this);

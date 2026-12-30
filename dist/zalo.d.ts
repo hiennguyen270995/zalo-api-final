@@ -49,6 +49,7 @@ import { getContextFactory } from "./apis/getContext.js";
 import { getCookieFactory } from "./apis/getCookie.js";
 import { getFriendBoardListFactory } from "./apis/getFriendBoardList.js";
 import { getFriendRequestStatusFactory } from "./apis/getFriendRequestStatus.js";
+import { getGiphyGifTrendingFactory } from "./apis/getGiphyGifTrending.js";
 import { getGroupBlockedMemberFactory } from "./apis/getGroupBlockedMember.js";
 import { getGroupInfoFactory } from "./apis/getGroupInfo.js";
 import { getGroupLinkDetailFactory } from "./apis/getGroupLinkDetail.js";
@@ -218,6 +219,7 @@ export declare class API {
     getCookie: ReturnType<typeof getCookieFactory>;
     getFriendBoardList: ReturnType<typeof getFriendBoardListFactory>;
     getFriendRequestStatus: ReturnType<typeof getFriendRequestStatusFactory>;
+    getGiphyGifTrending: ReturnType<typeof getGiphyGifTrendingFactory>;
     getGroupBlockedMember: ReturnType<typeof getGroupBlockedMemberFactory>;
     getGroupInfo: ReturnType<typeof getGroupInfoFactory>;
     getGroupLinkDetail: ReturnType<typeof getGroupLinkDetailFactory>;

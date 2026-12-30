@@ -48,6 +48,7 @@ export type { GetAvatarListResponse } from "./apis/getAvatarList.js";
 export type { GetBizAccountResponse } from "./apis/getBizAccount.js";
 export type { GetCatalogListPayload, GetCatalogListResponse } from "./apis/getCatalogList.js";
 export type { GetFriendBoardListResponse } from "./apis/getFriendBoardList.js";
+export type { GetGiphyGifTrendingResponse } from "./apis/getGiphyGifTrending.js";
 export type { GetGroupBlockedMemberPayload, GetGroupBlockedMemberResponse } from "./apis/getGroupBlockedMember.js";
 export type { GroupInfo, GroupInfoExtra, GroupInfoPendingApprove, GroupInfoResponse } from "./apis/getGroupInfo.js";
 export type { GetGroupLinkDetailResponse } from "./apis/getGroupLinkDetail.js";

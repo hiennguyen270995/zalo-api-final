@@ -45,6 +45,7 @@
 - [getContext](getcontext.md): Lấy danh sách nhóm đã tham gia
 - [getCookie](getcookie.md): Lấy cookie đang sử dụng
 - [getFriendRequest](getfriendrequest.md): Lấy danh sách lời mời kết bạn nhận được
+- [getGiphyGifTrending](getgiphygiftrending.md): Lấy GIF thịnh hành trên Giphy
 - [getGroupInfo](getgroupinfo.md): Lấy thông tin của các nhóm
 - [getGroupMembersInfo](getgroupmembersinfo.md): Lấy thông tin của thành viên trong nhóm
 - [getHiddenConversPin](gethiddenconverspin.md): Lấy danh sách cuộc trò chuyện đã ẩn bằng Pin

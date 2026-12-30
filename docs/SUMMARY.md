@@ -72,6 +72,7 @@
 * [getContext](api/getcontext.md)
 * [getCookie](api/getcookie.md)
 * [getFriendRequest](api/getfriendrequest.md)
+* [getGiphyGifTrending](api/getgiphygiftrending.md)
 * [getGroupInfo](api/getgroupinfo.md)
 * [getGroupMembersInfo](api/getgroupmembersinfo.md)
 * [getHiddenConversPin](api/gethiddenconverspin.md)
