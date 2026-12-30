@@ -123,6 +123,7 @@ var sendVoice = require('./apis/sendVoice.cjs');
 var setHiddenConversations = require('./apis/setHiddenConversations.cjs');
 var setMute = require('./apis/setMute.cjs');
 var setPinnedConversations = require('./apis/setPinnedConversations.cjs');
+var sharePoll = require('./apis/sharePoll.cjs');
 var unblockUser = require('./apis/unblockUser.cjs');
 var undo = require('./apis/undo.cjs');
 var undoFriendRequest = require('./apis/undoFriendRequest.cjs');
@@ -359,6 +360,7 @@ class API {
         this.setHiddenConversations = setHiddenConversations.setHiddenConversationsFactory(ctx, this);
         this.setMute = setMute.setMuteFactory(ctx, this);
         this.setPinnedConversations = setPinnedConversations.setPinnedConversationsFactory(ctx, this);
+        this.sharePoll = sharePoll.sharePollFactory(ctx, this);
         this.unblockUser = unblockUser.unblockUserFactory(ctx, this);
         this.undo = undo.undoFactory(ctx, this);
         this.undoFriendRequest = undoFriendRequest.undoFriendRequestFactory(ctx, this);

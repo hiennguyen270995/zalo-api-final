@@ -113,6 +113,7 @@
   * [sendTypingEvent](api/sendtypingevent.md)
   * [sendVideo](api/sendvideo.md)
   * [sendVoice](api/sendvoice.md)
+  * [sharePoll](api/sharepoll.md)
   * [unblockUser](api/unblockuser.md)
   * [undo](api/undo.md)
   * [votePoll](api/votepoll.md)

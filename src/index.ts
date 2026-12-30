@@ -117,6 +117,7 @@ export type { SendVoiceOptions, SendVoiceResponse } from "./apis/sendVoice.js";
 export type { SetHiddenConversationsResponse } from "./apis/setHiddenConversations.js";
 export type { SetMuteParams, SetMuteResponse } from "./apis/setMute.js";
 export type { SetPinnedConversationsResponse } from "./apis/setPinnedConversations.js";
+export type { SharePollResponse } from "./apis/sharePoll.js";
 export type { UnBlockUserResponse } from "./apis/unblockUser.js";
 export type { UndoPayload, UndoResponse } from "./apis/undo.js";
 export type { UndoFriendRequestResponse } from "./apis/undoFriendRequest.js";

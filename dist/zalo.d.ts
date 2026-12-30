@@ -119,6 +119,7 @@ import { sendVoiceFactory } from "./apis/sendVoice.js";
 import { setHiddenConversationsFactory } from "./apis/setHiddenConversations.js";
 import { setMuteFactory } from "./apis/setMute.js";
 import { setPinnedConversationsFactory } from "./apis/setPinnedConversations.js";
+import { sharePollFactory } from "./apis/sharePoll.js";
 import { unblockUserFactory } from "./apis/unblockUser.js";
 import { undoFactory } from "./apis/undo.js";
 import { undoFriendRequestFactory } from "./apis/undoFriendRequest.js";
@@ -293,6 +294,7 @@ export declare class API {
     setHiddenConversations: ReturnType<typeof setHiddenConversationsFactory>;
     setMute: ReturnType<typeof setMuteFactory>;
     setPinnedConversations: ReturnType<typeof setPinnedConversationsFactory>;
+    sharePoll: ReturnType<typeof sharePollFactory>;
     unblockUser: ReturnType<typeof unblockUserFactory>;
     undo: ReturnType<typeof undoFactory>;
     undoFriendRequest: ReturnType<typeof undoFriendRequestFactory>;
