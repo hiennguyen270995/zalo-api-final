@@ -38,10 +38,12 @@ export async function runChecks(
     }
 
     // ---- Nhãn dán ----
+    let cateId = null;
     await check("searchSticker", async () => {
         const found = await api.searchSticker("xin chào", 10);
         assert.ok(Array.isArray(found) && found.length > 0, "không tìm thấy nhãn dán");
         assert.ok(found[0].sticker_id, "thiếu sticker_id");
+        cateId = Number(found[0].cate_id) || null;
         return `${found.length} nhãn dán`;
     });
     await check("getStickerSuggestedKeywords", async () => {
@@ -49,12 +51,11 @@ export async function runChecks(
         assert.ok(Array.isArray(keywords), "keywords không phải mảng");
         return `${keywords.length} từ khóa`;
     });
-    let cateId = null;
     await check("getStickerCategories", async () => {
         const { data } = await api.getStickerCategories();
         assert.ok(Array.isArray(data), "data không phải mảng");
         const first = data[0];
-        cateId = Number(first && typeof first === "object" ? (first.cateId ?? first.id) : first) || null;
+        cateId = Number(first && typeof first === "object" ? (first.cateId ?? first.id) : first) || cateId;
         return `${data.length} bộ`;
     });
     if (cateId) {
@@ -71,8 +72,8 @@ export async function runChecks(
             return `${stickers.length} nhãn dán`;
         });
     } else {
-        skip("getStickerCategoryInfo", "tài khoản không có bộ nhãn dán");
-        skip("getStickerCategoryDetail", "tài khoản không có bộ nhãn dán");
+        skip("getStickerCategoryInfo", "không có id bộ nhãn dán để thử");
+        skip("getStickerCategoryDetail", "không có id bộ nhãn dán để thử");
     }
 
     // ---- GIF ----
@@ -187,13 +188,15 @@ export async function runChecks(
 }
 
 /**
- * Nhận các dạng cookie hay gặp: mảng, { cookies: [...] }, { tên: giá trị }, { khóa: cookie }.
+ * Nhận các dạng cookie hay gặp: mảng, { cookies: [...] }, { tên: giá trị }, { khóa: cookie },
+ * chuỗi JSON, chuỗi header "a=b; c=d".
  * Dạng lạ thì báo kiểu dữ liệu, không in giá trị.
  */
 export function toCookieArray(input) {
     if (!input) return [];
     if (Array.isArray(input)) return input;
-    if (typeof input !== "object") throw new Error(`cookie phải là JSON, đang là ${typeof input}`);
+    if (typeof input === "string") return parseCookieString(input);
+    if (typeof input !== "object") throw new Error(`cookie phải là JSON hoặc chuỗi, đang là ${typeof input}`);
     if (input.cookies) return toCookieArray(input.cookies);
     const entries = Object.entries(input);
     if (entries.every(([, value]) => typeof value === "string"))
@@ -202,6 +205,18 @@ export function toCookieArray(input) {
         return entries.map(([, value]) => value);
     const types = [...new Set(entries.map(([, value]) => (Array.isArray(value) ? "array" : typeof value)))];
     throw new Error(`không nhận ra dạng cookie: object ${entries.length} khóa, kiểu giá trị: ${types.join(", ")}`);
+}
+
+function parseCookieString(input) {
+    const text = input.trim().replace(/^cookie:\s*/i, "");
+    if (/^[[{]/.test(text)) return toCookieArray(JSON.parse(text));
+    const pairs = text
+        .split(";")
+        .map((part) => part.trim())
+        .filter((part) => part.indexOf("=") > 0);
+    return toCookieArray(
+        Object.fromEntries(pairs.map((pair) => [pair.slice(0, pair.indexOf("=")), pair.slice(pair.indexOf("=") + 1)])),
+    );
 }
 
 async function main() {
